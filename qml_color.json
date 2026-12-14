@@ -1,17 +1,17 @@
 {
     "windowBackground": "#0f0f15",
     "primaryText": "#bac2de",
-    "layerBackground1": "#F2E4F4",
-    "layerBackground2": "#B9A3BB",
+    "layerBackground1": "#88ADB2",
+    "layerBackground2": "#195158",
     "layerBackground3": "#2D282E",
     "surfaceText": "#EAE0E7",
     "secondaryText": "#CFC3CD",
-    "borderPrimary": "#F2E4F4",
+    "borderPrimary": "#88ADB2",
     "shadowColor": "#000000",
-    "accentPrimary": "#F2E4F4",
-    "accentSecondary": "##F2E4F4",
-    "selectionBackground": "#F2E4F4",
+    "accentPrimary": "#88ADB2",
+    "accentSecondary": "##88ADB2",
+    "selectionBackground": "#88ADB2",
     "accentPrimaryText": "#FFFFFF",
     "selectionText": "#F2DCF3",
-    "borderSecondary": "##55A8BA"
+    "borderSecondary": "##12373F"
 }

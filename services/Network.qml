@@ -2,48 +2,34 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Quickshell.Networking
 
-Item {
-    id: root
+Singleton {
+  id: root
 
-    property string connectedSsid: "No Internet"
-    property int signalStrength: 0 // 0–100 %
+  readonly property var wifiDevice: Networking.devices.values.find(d => d.type === DeviceType.Wifi) ?? null
+  readonly property var wiredDevice: Networking.devices.values.find(d => d.type === DeviceType.ethernet) ?? null
+  property real downBps: 0
+  property real upBps: 0
 
-    readonly property bool connected: connectedSsid !== "No Internet" && connectedSsid.length > 0
+  Timer {
+    id: speedSamplingTimer
+    interval: 1000
+    running: true
+    repeat: true
+    triggeredOnStart: true
 
-    Timer {
-        interval: 3000
-        repeat: true
-        running: true
-        onTriggered: {
-            connectedSsidProc.running = false
-            connectedSsidProc.running = true
-        }
+    onTriggered: {
+      networkSpeedStatus.running = True
     }
+  }
 
-    Process {
-        id: connectedSsidProc
-        command: ["bash", "-c", "nmcli -t -f active,ssid,signal dev wifi | grep '^yes:'"]
+  Process {
+    id: networkSpeedStatus
+    running: true
 
-        stdout: StdioCollector {
-            onStreamFinished: {
-                var output = text.trim()
-                if (output.length > 0) {
-                    var parts = output.split(":")
-                    if (parts.length >= 3) {
-                        var ssid = parts[1]
-                        var strength = parseInt(parts[2])
-                        root.connectedSsid = ssid || "No Internet"
-                        root.signalStrength = isNaN(strength) ? 0 : strength
-                    } else {
-                        root.connectedSsid = "No Internet"
-                        root.signalStrength = 0
-                    }
-                } else {
-                    root.connectedSsid = "No Internet"
-                    root.signalStrength = 0
-                }
-            }
-        }
-    }
+    Component.onCompleted: console.log(root.wifiDevice, root.wiredDevice)
+    command: [
+    ]
+  }
 }

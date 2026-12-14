@@ -49,6 +49,7 @@ Item {
       spacing: 6
 
       // RightBtn { Layout.alignment: Qt.AlignVCenter }
+      // Netowrk {}
       Battery  { Layout.alignment: Qt.AlignVCenter }
     }
   }
